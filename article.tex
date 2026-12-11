@@ -111,13 +111,17 @@
 
 По результатам тестирования точность первой конфигурации ResNet50 составила 0{,}9271 без Test Time Augmentation и 0{,}9301 с его применением. Во втором эксперименте, в котором дополнительно использовался MixUp и размер входных изображений был увеличен до 256×256 пикселей, точность составила 0{,}9318. Третья конфигурация на основе ViT-Base с Focal Loss показала точность 0{,}9050. Значения F1-score по отдельным классам представлены в таблице~\ref{tab:I}.
 
+
 \begin{table}[htbp]
     \caption{Значения F1-score моделей по классам на тестовой выборке датасета рисовых листьев}
     \label{tab:I}
     \centering
-    \begin{tabular}{lccc}
+    \small
+    \begin{tabular}{>{\raggedright\arraybackslash}p{1.8cm}ccc}
         \toprule
-        & ResNet50 + TTA & ResNet50 + MixUp & ViT-Base + Focal Loss \\
+        & \shortstack{ResNet50\\+ TTA}
+        & \shortstack{ResNet50\\+ MixUp}
+        & \shortstack{ViT-Base\\+ Focal Loss} \\
         \midrule
         leaf\_folder & 0.96 & 0.94 & 0.93 \\
         stripes      & 0.96 & 0.96 & 0.95 \\
@@ -131,6 +135,7 @@
         \bottomrule
     \end{tabular}
 \end{table}
+
 
 По значению Macro F1 обе конфигурации ResNet50 демонстрируют сопоставимые результаты (0{,}91), превосходя ViT-Base с Focal Loss (0{,}87). При этом ResNet50 с MixUp показывает несколько более высокий F1-score для классов blast, insect и scald, тогда как базовая конфигурация лучше распознаёт leaf\_folder. Наиболее сложным для всех моделей остаётся класс scald, имеющий минимальный F1-score (0{,}66–0{,}76).
 
@@ -198,13 +203,20 @@
 
 По результатам тестирования Accuracy модели DenseNet121 с SE-блоками составила 0{,}8411, InceptionV3 --- 0{,}8380, ViT-Small --- 0{,}8660. Таким образом, среди трех отдельных архитектур наилучший результат показала ViT-Small. Значения F1-score по отдельным классам представлены в таблице~\ref{tab:II}.
 
+
 \begin{table}[htbp]
     \caption{Значения F1-score моделей по классам на тестовой выборке датасета стрессовых состояний сельскохозяйственных культур}
     \label{tab:II}
     \centering
-    \begin{tabular}{lccc}
+    \small
+    \begin{tabular}{>{\raggedright\arraybackslash}p{2.8cm}ccc}
         \toprule
         & DenseNet121 + SE & InceptionV3 & ViT-Small \\
+        \midrule
+        \toprule
+        & \shortstack{Dense\\Net121+SE}
+        & \shortstack{Incep\\tionV3}
+        & \shortstack{ViT-Small} \\
         \midrule
         ash\_gourd\_\_N\_K       & 0.89 & 0.87 & 0.89 \\
         ash\_gourd\_\_K          & 0.86 & 0.79 & 0.93 \\
@@ -221,6 +233,7 @@
         \bottomrule
     \end{tabular}
 \end{table}
+
 
 По значению Macro F1 ViT-Small показывает наилучший результат (0{,}85), немного превосходя DenseNet121 с SE-блоками (0{,}82) и InceptionV3 (0{,}83). При этом ViT-Small демонстрирует более высокие значения F1-score для классов ash\_gourd\_\_K, tomato\_\_MIT и bitter\_gourd\_\_healthy, тогда как DenseNet121 и InceptionV3 показывают более стабильные результаты на других классах. Наиболее заметное снижение качества ViT-Small наблюдается для классов tomato\_\_healthy (0{,}43) и snake\_gourd\_\_N\_K (0{,}67).
 
