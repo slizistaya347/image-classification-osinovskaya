@@ -1,5 +1,5 @@
 \documentclass{misisarticle}
-\usepackage{makecell}
+\usepackage{booktabs}
 
 \grnti{28.23.15}
 \asjc{1707}
@@ -115,17 +115,20 @@
     \caption{Значения F1-score моделей по классам на тестовой выборке датасета рисовых листьев}
     \label{tab:I}
     \centering
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\centering\arraybackslash}p{1.6cm}|>{\centering\arraybackslash}p{1.6cm}|>{\centering\arraybackslash}p{1.6cm}|}
-    \hline
-                 & ResNet50 + TTA & ResNet50 + MixUp & ViT-Base + Focal Loss \\ \hline
-    leaf\_folder & 0.96           & 0.94             & 0.93                  \\ \hline
-    stripes      & 0.96           & 0.96             & 0.95                  \\ \hline
-    healthy      & 0.94           & 0.94             & 0.92                  \\ \hline
-    blast        & 0.93           & 0.94             & 0.91                  \\ \hline
-    insect       & 0.92           & 0.93             & 0.88                  \\ \hline
-    tungro       & 0.89           & 0.89             & 0.87                  \\ \hline
-    scald        & 0.74           & 0.76             & 0.66                  \\ \hline
-    Macro F1     & 0.91           & 0.91             & 0.87                  \\ \hline
+    \begin{tabular}{lccc}
+        \toprule
+        & ResNet50 + TTA & ResNet50 + MixUp & ViT-Base + Focal Loss \\
+        \midrule
+        leaf\_folder & 0.96 & 0.94 & 0.93 \\
+        stripes      & 0.96 & 0.96 & 0.95 \\
+        healthy      & 0.94 & 0.94 & 0.92 \\
+        blast        & 0.93 & 0.94 & 0.91 \\
+        insect       & 0.92 & 0.93 & 0.88 \\
+        tungro       & 0.89 & 0.89 & 0.87 \\
+        scald        & 0.74 & 0.76 & 0.66 \\
+        \midrule
+        Macro F1     & 0.91 & 0.91 & 0.87 \\
+        \bottomrule
     \end{tabular}
 \end{table}
 
@@ -199,20 +202,23 @@
     \caption{Значения F1-score моделей по классам на тестовой выборке датасета стрессовых состояний сельскохозяйственных культур}
     \label{tab:II}
     \centering
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.1cm}|>{\centering\arraybackslash}p{1.3cm}|>{\centering\arraybackslash}p{1.3cm}|>{\centering\arraybackslash}p{1.3cm}|}
-    \hline
-                             & \makecell[l]{DenseNet121 + SE} & \makecell[l]{InceptionV3} & \makecell[l]{ViT-Small} \\ \hline
-    \makecell[l]{ash\_gourd\_\_N\_K}       & 0.89            & 0.87         & 0.89      \\ \hline
-    \makecell[l]{ash\_gourd\_\_K}          & 0.86            & 0.79         & 0.93      \\ \hline
-    \makecell[l]{tomato\_\_healthy}        & 0.84            & 0.85         & 0.43      \\ \hline
-    \makecell[l]{tomato\_\_LM}             & 0.97            & 0.95         & 0.82      \\ \hline
-    \makecell[l]{snake\_gourd\_\_N\_K}     & 0.95            & 0.98         & 0.67      \\ \hline
-    \makecell[l]{tomato\_\_MIT}            & 0.88            & 0.90         & 1.00      \\ \hline
-    \makecell[l]{bitter\_gourd\_\_healthy} & 0.60            & 0.55         & 1.00      \\ \hline
-    \makecell[l]{ridge\_gourd\_\_N}        & 0.94            & 1.00         & 0.97      \\ \hline
-    \makecell[l]{bitter\_gourd\_\_N}       & 0.55            & 0.58         & 0.90      \\ \hline
-    \makecell[l]{bitter\_gourd\_\_N\_K}    & 0.78            & 0.82         & 0.85      \\ \hline
-    \makecell[l]{Macro F1}                 & 0.82            & 0.83         & 0.85      \\ \hline
+    \begin{tabular}{lccc}
+        \toprule
+        & DenseNet121 + SE & InceptionV3 & ViT-Small \\
+        \midrule
+        ash\_gourd\_\_N\_K       & 0.89 & 0.87 & 0.89 \\
+        ash\_gourd\_\_K          & 0.86 & 0.79 & 0.93 \\
+        tomato\_\_healthy        & 0.84 & 0.85 & 0.43 \\
+        tomato\_\_LM             & 0.97 & 0.95 & 0.82 \\
+        snake\_gourd\_\_N\_K     & 0.95 & 0.98 & 0.67 \\
+        tomato\_\_MIT            & 0.88 & 0.90 & 1.00 \\
+        bitter\_gourd\_\_healthy & 0.60 & 0.55 & 1.00 \\
+        ridge\_gourd\_\_N        & 0.94 & 1.00 & 0.97 \\
+        bitter\_gourd\_\_N       & 0.55 & 0.58 & 0.90 \\
+        bitter\_gourd\_\_N\_K    & 0.78 & 0.82 & 0.85 \\
+        \midrule
+        Macro F1                 & 0.82 & 0.83 & 0.85 \\
+        \bottomrule
     \end{tabular}
 \end{table}
 
